@@ -1,23 +1,123 @@
 import Link from "next/link";
+import Image from "next/image";
 
+import { ProductGrid } from "@/components/catalog/product-grid";
 import { Button } from "@/components/ui/button";
 import { Heading, Text } from "@/components/ui/typography";
+import { serverGet } from "@/lib/server-api";
+import type { CategoryTreeNode } from "@/types/category";
+import type { PaginatedResult, ProductDTO } from "@/types/product";
 
-// Placeholder landing page. The real Home (docs/PROJECT-BRIEF.md §5.1 — banner,
-// categorias, mais vendidos, promoções...) is built in Fase 4 do ROADMAP.md.
-export default function Home() {
+export const revalidate = 60;
+
+async function getHomeData() {
+  const [categories, bestSellers, promotional, newest] = await Promise.all([
+    serverGet<{ data: CategoryTreeNode[] }>("/categories"),
+    serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "bestSellers", limit: 8 }),
+    serverGet<PaginatedResult<ProductDTO>>("/products", { promotional: true, limit: 8 }),
+    serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "newest", limit: 8 }),
+  ]);
+
+  return {
+    categories: categories.data,
+    bestSellers: bestSellers.data,
+    promotional: promotional.data,
+    newest: newest.data,
+  };
+}
+
+function SectionHeader({ title, seeAllHref }: { title: string; seeAllHref?: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-      <Heading as="h1" size="display">
-        Nagila Melo
+    <div className="flex items-end justify-between gap-4">
+      <Heading as="h2" size="h2">
+        {title}
       </Heading>
-      <Text size="body-lg" muted className="max-w-md">
-        A loja está em construção. O design system do projeto já está disponível para
-        consulta.
-      </Text>
-      <Button nativeButton={false} render={<Link href="/style-guide" />}>
-        Ver style guide
-      </Button>
+      {seeAllHref && (
+        <Link
+          href={seeAllHref}
+          className="shrink-0 text-body-sm font-medium text-primary-700 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/30"
+        >
+          Ver todos
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export default async function Home() {
+  const { categories, bestSellers, promotional, newest } = await getHomeData();
+
+  return (
+    <div className="flex flex-col gap-16 pb-16">
+      <section className="bg-rose-gray-50">
+        <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-center gap-4 px-4 py-20 text-center md:px-6">
+          <Heading as="h1" size="display">
+            Perfumaria e beleza para todos os momentos
+          </Heading>
+          <Text size="body-lg" muted className="max-w-xl">
+            Perfumes, cosméticos e cuidados pessoais nacionais e importados, com entrega para
+            todo o Brasil.
+          </Text>
+          <Button size="lg" render={<Link href="/busca" />} className="mt-2">
+            Explorar produtos
+          </Button>
+        </div>
+      </section>
+
+      {categories.length > 0 && (
+        <section className="mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-6">
+          <SectionHeader title="Categorias em destaque" />
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                href={`/categoria/${category.slug}`}
+                className="flex flex-col items-center gap-2 rounded-card border border-border bg-card p-4 text-center outline-none transition-colors hover:bg-rose-gray-50 focus-visible:ring-3 focus-visible:ring-ring/30"
+              >
+                <div className="relative flex size-16 items-center justify-center overflow-hidden rounded-full bg-primary-50">
+                  {category.imageUrl ? (
+                    <Image src={category.imageUrl} alt="" fill className="object-cover" />
+                  ) : (
+                    <span className="text-h4 font-semibold text-primary-700">
+                      {category.name.slice(0, 1)}
+                    </span>
+                  )}
+                </div>
+                <Text size="body-sm" className="font-medium">
+                  {category.name}
+                </Text>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {bestSellers.length > 0 && (
+        <section className="mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-6">
+          <SectionHeader title="Mais vendidos" seeAllHref="/busca?sort=bestSellers" />
+          <div className="mt-6">
+            <ProductGrid products={bestSellers} />
+          </div>
+        </section>
+      )}
+
+      {promotional.length > 0 && (
+        <section className="mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-6">
+          <SectionHeader title="Em promoção" seeAllHref="/busca?promotional=true" />
+          <div className="mt-6">
+            <ProductGrid products={promotional} />
+          </div>
+        </section>
+      )}
+
+      {newest.length > 0 && (
+        <section className="mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-6">
+          <SectionHeader title="Novidades" seeAllHref="/busca?sort=newest" />
+          <div className="mt-6">
+            <ProductGrid products={newest} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

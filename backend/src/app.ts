@@ -10,6 +10,13 @@ import { errorHandler, notFoundHandler } from "@/middleware/error-handler.middle
 import { addressRouter } from "@/modules/addresses/address.routes";
 import { adminRouter } from "@/modules/admin/admin.routes";
 import { authRouter } from "@/modules/auth/auth.routes";
+import { brandAdminRouter } from "@/modules/brands/brand.admin.routes";
+import { brandRouter } from "@/modules/brands/brand.routes";
+import { categoryAdminRouter } from "@/modules/categories/category.admin.routes";
+import { categoryRouter } from "@/modules/categories/category.routes";
+import { mediaAdminRouter } from "@/modules/media/media.routes";
+import { productAdminRouter } from "@/modules/products/product.admin.routes";
+import { productRouter } from "@/modules/products/product.routes";
 import { userRouter } from "@/modules/users/user.routes";
 import { healthRouter } from "@/shared/health.route";
 
@@ -43,7 +50,14 @@ export function createApp(): Express {
   app.use("/api/auth", authRouter);
   app.use("/api/users", userRouter);
   app.use("/api/addresses", addressRouter);
+  app.use("/api/brands", brandRouter);
+  app.use("/api/categories", categoryRouter);
+  app.use("/api/products", productRouter);
   app.use("/api/admin", adminRouter);
+  app.use("/api/admin/brands", brandAdminRouter);
+  app.use("/api/admin/categories", categoryAdminRouter);
+  app.use("/api/admin/products", productAdminRouter);
+  app.use("/api/admin/media", mediaAdminRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
