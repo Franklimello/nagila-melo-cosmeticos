@@ -128,7 +128,7 @@ export default function StyleGuidePage() {
         </Text>
       </div>
 
-      <Section title="Cor primária — rosa">
+      <Section title="Cor de destaque — dourado">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {swatches.map((swatch) => (
             <div key={swatch.token} className="flex flex-col gap-2">
@@ -265,7 +265,7 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section title="Badges" description="Cores semânticas nunca são substituídas pelo rosa.">
+      <Section title="Badges" description="Cores semânticas nunca são substituídas pelo dourado de destaque.">
         <div className="flex flex-wrap gap-2">
           <Badge>Destaque</Badge>
           <Badge variant="secondary">Secundário</Badge>

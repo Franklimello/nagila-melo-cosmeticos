@@ -58,7 +58,7 @@ export default async function Home() {
             Perfumes, cosméticos e cuidados pessoais nacionais e importados, com entrega para
             todo o Brasil.
           </Text>
-          <Button size="lg" render={<Link href="/busca" />} className="mt-2">
+          <Button size="lg" nativeButton={false} render={<Link href="/busca" />} className="mt-2">
             Explorar produtos
           </Button>
         </div>

@@ -18,13 +18,13 @@ boa organização;
 
 facilidade de uso.
 
-O rosa é a cor de identidade e ação. O branco é a base da interface. Tons neutros levemente rosados devem organizar fundos, bordas e textos sem deixar o sistema visualmente carregado.
+O dourado é a cor de identidade e destaque (links, hover, seleção). A tinta escura é a cor de ação primária (botões). O branco quente é a base da interface. Tons neutros quentes devem organizar fundos, bordas e textos sem deixar o sistema visualmente carregado. A identidade é editorial: tipografia serifada em títulos, cantos retos, pouca sombra.
 
 2. Princípios obrigatórios
 
 Priorizar clareza e usabilidade acima de efeitos visuais.
 
-Usar o rosa forte apenas em ações importantes, seleção e identidade.
+Usar o dourado de destaque apenas em seleção, hover e identidade — a ação primária (botões) usa a tinta escura, não o dourado.
 
 Manter bastante espaço em branco.
 
@@ -40,7 +40,9 @@ Toda interação deve possuir estados de foco, carregamento, sucesso, vazio e er
 
 3. Paleta de cores
 
-3.1 Cor primária — rosa
+3.1 Cor de destaque — dourado (escala primary)
+
+Esta escala é usada em hover, links, seleção e identidade — não é a cor de preenchimento dos botões primários (ver 3.4).
 
 Token
 
@@ -48,65 +50,65 @@ Cor
 
 Uso recomendado
 
-pink-50
+primary-50
 
-#FFF1F6
+oklch(97% 0.02 75)
 
 Fundos suaves, badges e áreas selecionadas
 
-pink-100
+primary-100
 
-#FFE4EE
+oklch(94% 0.03 75)
 
 Hover em elementos muito claros
 
-pink-200
+primary-200
 
-#FFC9DC
+oklch(88% 0.05 75)
 
 Bordas decorativas e elementos desabilitados
 
-pink-300
+primary-300
 
-#FFA3C2
+oklch(78% 0.07 75)
 
 Ícones e detalhes secundários
 
-pink-400
+primary-400
 
-#FB6F9F
+oklch(65% 0.09 75)
 
 Destaques e gráficos
 
-pink-500
+primary-500
 
-#EC407A
+oklch(55% 0.10 75)
 
-Cor principal da marca
+Cor de destaque intermediária
 
-pink-600
+primary-600
 
-#D92F6D
+oklch(45% 0.09 75)
 
-Botão primário e links sobre fundo claro
+Dourado de identidade — links e estado ativo sobre fundo claro
 
-pink-700
+primary-700
 
-#B91F58
+oklch(38% 0.08 75)
 
-Hover do botão primário
+Hover sobre elementos dourados
 
-pink-800
+primary-800
 
-#971B4B
+oklch(30% 0.07 75)
 
 Estado pressionado e textos de destaque
 
-pink-900
+primary-900
 
-#7C1B42
+oklch(22% 0.05 75)
 
-Rosa escuro de alto contraste
+Dourado escuro de alto contraste
 
 3.2 Neutros
 
@@ -116,53 +118,53 @@ Cor
 
 Uso recomendado
 
-white
+card
 
-#FFFFFF
+oklch(99% 0.005 80)
 
 Fundo principal, cards e modais
 
 rose-gray-50
 
-#FCF9FA
+oklch(98% 0.01 80)
 
 Fundo geral da aplicação
 
 rose-gray-100
 
-#F7F1F3
+oklch(96% 0.015 75)
 
 Seções alternadas e skeletons
 
 rose-gray-200
 
-#EADFE3
+oklch(90% 0.015 75)
 
 Bordas e divisores
 
 rose-gray-300
 
-#D6C7CC
+oklch(82% 0.015 72)
 
 Bordas de campos desabilitados
 
 rose-gray-500
 
-#786970
+oklch(45% 0.01 60)
 
 Texto secundário
 
 rose-gray-700
 
-#493E43
+oklch(32% 0.01 60)
 
 Texto de apoio com maior contraste
 
 rose-gray-900
 
-#241E21
+oklch(20% 0.01 60)
 
-Títulos e texto principal
+Títulos, texto principal e tinta dos botões primários
 
 3.3 Cores semânticas
 
@@ -176,43 +178,43 @@ Texto escuro
 
 Sucesso
 
-#ECFDF3
+oklch(92% 0.06 150)
 
-#16A34A
+oklch(45% 0.12 150)
 
-#166534
+oklch(35% 0.09 150)
 
 Aviso
 
-#FFFBEB
+oklch(92% 0.06 85)
 
-#D97706
+oklch(50% 0.13 75)
 
-#92400E
+oklch(40% 0.09 75)
 
 Erro
 
-#FEF2F2
+oklch(93% 0.05 25)
 
-#DC2626
+oklch(57% 0.22 25)
 
-#991B1B
+oklch(35% 0.18 25)
 
 Informação
 
-#EFF6FF
+oklch(93% 0.04 250)
 
-#2563EB
+oklch(50% 0.15 250)
 
-#1E40AF
+oklch(40% 0.12 250)
 
-As cores semânticas não devem ser substituídas pelo rosa. Erros precisam parecer erros; sucesso precisa parecer sucesso.
+As cores semânticas não devem ser substituídas pelo dourado de destaque. Erros precisam parecer erros; sucesso precisa parecer sucesso. O aviso reaproveita a mesma faixa de matiz do dourado (75) porque é assim que o handoff de design definiu o status "a caminho" nos pedidos — mesmo assim, mantenha aviso e destaque semanticamente distintos no restante da interface.
 
 3.4 Combinações principais
 
 Fundo da página: rose-gray-50.
 
-Superfícies e cards: white.
+Superfícies e cards: card (oklch(99% 0.005 80), quase branco).
 
 Texto principal: rose-gray-900.
 
@@ -220,27 +222,27 @@ Texto secundário: rose-gray-500.
 
 Bordas: rose-gray-200.
 
-Ação primária: pink-600.
+Ação primária (preenchimento de botão): rose-gray-900 (tinta escura) com texto rose-gray-50 — não o dourado. O dourado (primary-600) é reservado para links, hover e seleção.
 
-Hover primário: pink-700.
+Hover do botão primário: rose-gray-700.
 
-Área selecionada: fundo pink-50, texto pink-800 e borda pink-200.
+Área selecionada / nav ativo: fundo primary-50, texto primary-800 e borda primary-200.
 
 4. Tipografia
 
 4.1 Fontes
 
-Fonte principal: Inter
+Fonte principal (corpo/UI): Jost
 
-Usar em toda a aplicação: navegação, formulários, botões, tabelas, cards, títulos e textos. É legível em telas pequenas e adequada para sistemas web.
+Usar em navegação, formulários, botões, tabelas, corpo de texto e legendas. Sem-serifa, leve, com bom letter-spacing — legível em telas pequenas.
 
-font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-family: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-Fonte opcional para destaque: Playfair Display
+Fonte de títulos (heading): Cormorant Garamond
 
-Pode ser usada somente em títulos grandes de landing pages, banners institucionais ou campanhas. Não usar em painéis administrativos, tabelas, formulários ou botões.
+Diferente da regra anterior (que reservava a serifada só para landing pages), esta serifada agora carrega TODOS os títulos da aplicação — display, H1–H4, títulos de card, de modal e de página — não só banners de marketing. Não usar em botões, tabelas, formulários ou texto corrido.
 
-font-family: "Playfair Display", Georgia, serif;
+font-family: "Cormorant Garamond", Georgia, serif;
 
 4.2 Pesos permitidos
 
@@ -456,51 +458,53 @@ usar gap: 24px como padrão entre cards.
 
 Raios
 
-campos e botões: 10px;
+Identidade editorial: cantos retos em praticamente todo o sistema.
 
-cards: 16px;
+campos e botões: 0px;
 
-modais e painéis: 20px;
+cards: 0px;
 
-badges: 9999px;
+modais e painéis: 0px;
+
+badges e avatares: 9999px (exceção deliberada — círculos permanecem, como os ícones circulares de benefícios do handoff de design).
 
 imagens internas devem acompanhar o raio do componente pai.
 
 Bordas
 
-padrão: 1px solid #EADFE3;
+padrão: 1px solid oklch(90% 0.015 75);
 
-foco: 2px solid #D92F6D;
+foco: 2px solid oklch(45% 0.09 75);
 
-erro: 1px solid #DC2626.
+erro: 1px solid oklch(57% 0.22 25).
 
 Sombras
 
---shadow-sm: 0 1px 2px rgb(36 30 33 / 0.06);
---shadow-md: 0 8px 24px rgb(124 27 66 / 0.08);
---shadow-lg: 0 20px 50px rgb(124 27 66 / 0.12);
+--shadow-sm: 0 1px 2px rgb(32 26 22 / 0.04);
+--shadow-md: 0 4px 16px rgb(32 26 22 / 0.06);
+--shadow-lg: 0 12px 32px rgb(32 26 22 / 0.09);
 
-Usar sombras com moderação. Cards comuns podem usar apenas borda. Reservar shadow-lg para modais e menus flutuantes.
+Usar sombras com moderação — mais ainda do que antes. A superfície editorial separa conteúdo principalmente por borda, não por sombra. Cards comuns não usam sombra alguma. Reservar shadow-md/lg apenas para camadas flutuantes que precisam de alguma indicação de profundidade (menus, dropdowns, modais).
 
 7. Componentes
 
 7.1 Botão primário
 
-fundo: pink-600;
+fundo: rose-gray-900 (tinta escura, não o dourado);
 
-texto: branco;
+texto: rose-gray-50 (branco quente);
 
 altura padrão: 44px;
 
 padding horizontal: 20px;
 
-peso: 600;
+peso: 600, caixa-alta, letter-spacing generoso (identidade editorial);
 
-hover: pink-700;
+hover: rose-gray-700;
 
-pressionado: pink-800;
+pressionado: rose-gray-900 com leve redução de opacidade;
 
-foco: anel externo rosa com contraste;
+foco: anel externo dourado (primary-600) com contraste;
 
 desabilitado: opacidade reduzida e cursor bloqueado;
 
@@ -508,19 +512,19 @@ carregando: manter a largura, exibir spinner e impedir novo clique.
 
 7.2 Botão secundário
 
-fundo: branco;
+fundo: card (quase branco);
 
-texto: pink-700;
+texto: primary-700 (dourado);
 
-borda: pink-200;
+borda: primary-200;
 
-hover: fundo pink-50;
+hover: fundo primary-50;
 
 não competir visualmente com o botão primário.
 
 7.3 Botão destrutivo
 
-Usar vermelho, nunca rosa. A exclusão deve exigir confirmação quando não puder ser desfeita.
+Usar vermelho, nunca o dourado de destaque. A exclusão deve exigir confirmação quando não puder ser desfeita.
 
 7.4 Campos de formulário
 
@@ -546,15 +550,15 @@ não usar o placeholder como substituto do label.
 
 7.5 Cards
 
-fundo branco;
+fundo card (quase branco);
 
 borda rose-gray-200;
 
-raio de 16px;
+raio de 0px (canto reto — a separação vem da borda, não de sombra ou curva);
+
+título em Cormorant Garamond, conteúdo e ações devem possuir hierarquia clara;
 
 padding de 24px no desktop e 16px no mobile;
-
-título, conteúdo e ações devem possuir hierarquia clara;
 
 cards clicáveis precisam de hover, foco e cursor adequados.
 
@@ -717,38 +721,41 @@ Desenvolver com abordagem mobile-first. A interface não deve depender de hover 
 13. Tokens CSS recomendados
 
 :root {
-  --color-primary-50: #fff1f6;
-  --color-primary-100: #ffe4ee;
-  --color-primary-200: #ffc9dc;
-  --color-primary-300: #ffa3c2;
-  --color-primary-400: #fb6f9f;
-  --color-primary-500: #ec407a;
-  --color-primary-600: #d92f6d;
-  --color-primary-700: #b91f58;
-  --color-primary-800: #971b4b;
-  --color-primary-900: #7c1b42;
+  --color-primary-50: oklch(97% 0.02 75);
+  --color-primary-100: oklch(94% 0.03 75);
+  --color-primary-200: oklch(88% 0.05 75);
+  --color-primary-300: oklch(78% 0.07 75);
+  --color-primary-400: oklch(65% 0.09 75);
+  --color-primary-500: oklch(55% 0.10 75);
+  --color-primary-600: oklch(45% 0.09 75);
+  --color-primary-700: oklch(38% 0.08 75);
+  --color-primary-800: oklch(30% 0.07 75);
+  --color-primary-900: oklch(22% 0.05 75);
 
-  --color-background: #fcf9fa;
-  --color-surface: #ffffff;
-  --color-border: #eadfe3;
-  --color-text: #241e21;
-  --color-text-secondary: #786970;
+  --color-background: oklch(98% 0.01 80);
+  --color-surface: oklch(99% 0.005 80);
+  --color-border: oklch(90% 0.015 75);
+  --color-text: oklch(20% 0.01 60);
+  --color-text-secondary: oklch(45% 0.01 60);
 
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-info: #2563eb;
+  /* Botão primário: tinta escura (mesmo valor de --color-text), não o dourado. */
+  --color-action-primary: oklch(20% 0.01 60);
 
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-modal: 20px;
+  --color-success: oklch(45% 0.12 150);
+  --color-warning: oklch(50% 0.13 75);
+  --color-danger: oklch(57% 0.22 25);
+  --color-info: oklch(50% 0.15 250);
 
-  --shadow-sm: 0 1px 2px rgb(36 30 33 / 0.06);
-  --shadow-md: 0 8px 24px rgb(124 27 66 / 0.08);
-  --shadow-lg: 0 20px 50px rgb(124 27 66 / 0.12);
+  --radius-control: 0px;
+  --radius-card: 0px;
+  --radius-modal: 0px;
 
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --shadow-sm: 0 1px 2px rgb(32 26 22 / 0.04);
+  --shadow-md: 0 4px 16px rgb(32 26 22 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(32 26 22 / 0.09);
+
+  --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
 }
 
 14. Configuração sugerida para Tailwind CSS
@@ -757,23 +764,27 @@ Quando a versão do Tailwind usada no projeto aceitar configuração por tema, m
 
 const colors = {
   primary: {
-    50: "#FFF1F6",
-    100: "#FFE4EE",
-    200: "#FFC9DC",
-    300: "#FFA3C2",
-    400: "#FB6F9F",
-    500: "#EC407A",
-    600: "#D92F6D",
-    700: "#B91F58",
-    800: "#971B4B",
-    900: "#7C1B42",
+    50: "oklch(97% 0.02 75)",
+    100: "oklch(94% 0.03 75)",
+    200: "oklch(88% 0.05 75)",
+    300: "oklch(78% 0.07 75)",
+    400: "oklch(65% 0.09 75)",
+    500: "oklch(55% 0.10 75)",
+    600: "oklch(45% 0.09 75)",
+    700: "oklch(38% 0.08 75)",
+    800: "oklch(30% 0.07 75)",
+    900: "oklch(22% 0.05 75)",
   },
-  background: "#FCF9FA",
-  surface: "#FFFFFF",
-  border: "#EADFE3",
-  foreground: "#241E21",
-  muted: "#786970",
+  background: "oklch(98% 0.01 80)",
+  surface: "oklch(99% 0.005 80)",
+  border: "oklch(90% 0.015 75)",
+  foreground: "oklch(20% 0.01 60)",
+  muted: "oklch(45% 0.01 60)",
 };
+
+// O preenchimento do botão primário (ação) usa `foreground`
+// (tinta escura), não a escala `primary` — o dourado é reservado
+// para links, hover e seleção. Ver §3.4 e §7.1.
 
 Os componentes devem consumir tokens semânticos, como primary, background e foreground, em vez de espalhar valores hexadecimais pelo código.
 
@@ -789,7 +800,7 @@ não alterar a paleta ou a tipografia sem autorização;
 
 não adicionar gradientes, glassmorphism ou animações chamativas sem necessidade definida;
 
-não usar rosa em mensagens de erro, aviso ou sucesso;
+não usar o dourado de destaque em mensagens de erro, aviso ou sucesso;
 
 implementar todos os estados relevantes da interface;
 
@@ -829,4 +840,8 @@ Componentes existentes foram reutilizados.
 
 17. Direção resumida
 
-A identidade deve ser rosa e branca, mas nunca excessivamente infantil ou saturada. O resultado esperado é uma interface limpa, elegante, acolhedora e profissional, com alto contraste, componentes consistentes e excelente experiência em dispositivos móveis.
+A identidade deve ser dourada e branco-quente, editorial — tipografia serifada em títulos, cantos retos, pouca sombra, letter-spacing generoso em caixa-alta nos CTAs — mas nunca exagerada ou espalhafatosa. O resultado esperado é uma interface elegante, luxuosa, acolhedora e profissional, com alto contraste, componentes consistentes e excelente experiência em dispositivos móveis.
+
+18. Histórico
+
+Esta identidade (dourado/oklch, Cormorant Garamond + Jost, cantos retos) substitui a identidade anterior (rosa/branco, Inter + Playfair Display, cantos arredondados 10–20px) a partir do handoff de design `Conta.dc.html` (projeto "Nagilamelo project options" em claude.ai/design), migrada em todo o projeto por decisão explícita do time.

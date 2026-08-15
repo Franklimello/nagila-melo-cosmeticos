@@ -4,8 +4,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 // Mobile-first sizes with a step-up at md (768px) to the desktop value, per the
-// two-column scale in docs/UI-DESIGN-SYSTEM.md §4.3.
-const headingVariants = cva("text-balance text-foreground", {
+// two-column scale in docs/UI-DESIGN-SYSTEM.md §4.3. `font-heading` carries the
+// editorial serif (Cormorant Garamond) on every heading, not just marketing
+// displays — see docs/UI-DESIGN-SYSTEM.md §4.1.
+const headingVariants = cva("font-heading text-balance text-foreground", {
   variants: {
     size: {
       display: "text-display font-bold md:text-[48px] md:leading-[1.1]",

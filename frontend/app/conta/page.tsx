@@ -1,122 +1,121 @@
 "use client";
 
-import * as React from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import { FormField } from "@/components/ui/form-field";
-import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Heading } from "@/components/ui/typography";
 import { useAuth } from "@/hooks/use-auth";
-import { profileFormSchema } from "@/schemas/profile";
-import { userService } from "@/services/user.service";
 
-export default function AccountProfilePage() {
+import { AddressesTab } from "./_components/addresses-tab";
+import { OrdersTab } from "./_components/orders-tab";
+import { ProfileTab } from "./_components/profile-tab";
+import { WishlistTab } from "./_components/wishlist-tab";
+
+const ACCOUNT_TABS = [
+  { value: "pedidos", label: "Meus pedidos" },
+  { value: "dados", label: "Meus dados" },
+  { value: "enderecos", label: "Endereços" },
+  { value: "favoritos", label: "Favoritos" },
+] as const;
+
+type AccountTabValue = (typeof ACCOUNT_TABS)[number]["value"];
+const DEFAULT_TAB: AccountTabValue = "pedidos";
+
+function isAccountTabValue(value: string | null): value is AccountTabValue {
+  return ACCOUNT_TABS.some((tab) => tab.value === value);
+}
+
+// useSearchParams() opts this subtree out of static prerendering unless it is
+// wrapped in Suspense (Next.js requirement — see AccountPage below).
+function AccountPageContent() {
   // The parent layout (app/conta/layout.tsx) only renders this page once
   // `user` is loaded, and unmounts it if the user signs out — so `user` is
-  // guaranteed present on every mount and these initializers never go stale.
-  const { user, refreshUser } = useAuth();
-  const [name, setName] = React.useState(() => user?.name ?? "");
-  const [phone, setPhone] = React.useState(() => user?.phone ?? "");
-  const [cpf, setCpf] = React.useState(() => user?.cpf ?? "");
-  const [errors, setErrors] = React.useState<Record<string, string>>({});
-  const [saving, setSaving] = React.useState(false);
+  // guaranteed present on every mount here.
+  const { user, signOut } = useAuth();
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   if (!user) {
     return null;
   }
 
-  async function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  const rawTab = searchParams.get("tab");
+  const activeTab = isAccountTabValue(rawTab) ? rawTab : DEFAULT_TAB;
+  const firstName = user.name.split(" ")[0];
 
-    const result = profileFormSchema.safeParse({ name, phone, cpf });
+  function handleTabChange(value: string) {
+    router.replace(`/conta?tab=${value}`, { scroll: false });
+  }
 
-    if (!result.success) {
-      const fieldErrors: Record<string, string> = {};
-      for (const issue of result.error.issues) {
-        const field = issue.path[0];
-        if (typeof field === "string") fieldErrors[field] = issue.message;
-      }
-      setErrors(fieldErrors);
-      return;
-    }
-
-    setErrors({});
-    setSaving(true);
-
+  async function handleSignOut() {
     try {
-      await userService.updateMe(result.data);
-      await refreshUser();
-      toast.success("Dados atualizados com sucesso.");
+      await signOut();
+      router.push("/");
     } catch {
-      toast.error("Não foi possível salvar suas informações. Tente novamente.");
-    } finally {
-      setSaving(false);
+      toast.error("Não foi possível sair da conta. Tente novamente.");
     }
   }
 
-  const missingProfile = !user.phone || !user.cpf;
-
   return (
-    <div className="flex flex-col gap-6">
-      <Heading as="h1" size="h2">
-        Meus dados
-      </Heading>
+    <Tabs value={activeTab} onValueChange={handleTabChange} orientation="vertical" className="gap-14">
+      <aside className="flex w-56 shrink-0 flex-col gap-1">
+        <Heading as="h2" size="h4" className="mb-4">
+          Olá, {firstName}
+        </Heading>
 
-      {missingProfile && (
-        <div className="rounded-card border border-warning bg-warning-bg px-4 py-3 text-body-sm text-warning-foreground">
-          Complete seu telefone e CPF para agilizar suas próximas compras.
+        <TabsList variant="line" className="items-stretch gap-0">
+          {ACCOUNT_TABS.map((tab) => (
+            <TabsTrigger
+              key={tab.value}
+              value={tab.value}
+              className="w-full justify-start border-b border-border px-1 py-3 text-body-sm"
+            >
+              {tab.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="mt-3 py-2 text-left text-body-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:underline"
+        >
+          Sair
+        </button>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        <TabsContent value="pedidos">
+          <OrdersTab />
+        </TabsContent>
+        <TabsContent value="dados">
+          <ProfileTab />
+        </TabsContent>
+        <TabsContent value="enderecos">
+          <AddressesTab />
+        </TabsContent>
+        <TabsContent value="favoritos">
+          <WishlistTab />
+        </TabsContent>
+      </div>
+    </Tabs>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex w-full gap-14">
+          <Skeleton className="h-64 w-56 shrink-0" />
+          <Skeleton className="h-64 flex-1" />
         </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-4">
-        <FormField label="E-mail" htmlFor="email" helpText="Gerenciado pela sua conta Google.">
-          <Input id="email" value={user.email} disabled />
-        </FormField>
-
-        <FormField label="Nome completo" htmlFor="name" error={errors.name} required>
-          <Input
-            id="name"
-            value={name}
-            aria-invalid={Boolean(errors.name)}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </FormField>
-
-        <FormField
-          label="Telefone"
-          htmlFor="phone"
-          helpText="Usado para contato sobre seus pedidos."
-          error={errors.phone}
-        >
-          <Input
-            id="phone"
-            value={phone}
-            placeholder="(11) 98888-7777"
-            aria-invalid={Boolean(errors.phone)}
-            onChange={(event) => setPhone(event.target.value)}
-          />
-        </FormField>
-
-        <FormField
-          label="CPF"
-          htmlFor="cpf"
-          helpText="Necessário para emissão de nota fiscal."
-          error={errors.cpf}
-        >
-          <Input
-            id="cpf"
-            value={cpf}
-            placeholder="000.000.000-00"
-            aria-invalid={Boolean(errors.cpf)}
-            onChange={(event) => setCpf(event.target.value)}
-          />
-        </FormField>
-
-        <Button type="submit" disabled={saving} className="self-start">
-          {saving ? "Salvando..." : "Salvar alterações"}
-        </Button>
-      </form>
-    </div>
+      }
+    >
+      <AccountPageContent />
+    </Suspense>
   );
 }

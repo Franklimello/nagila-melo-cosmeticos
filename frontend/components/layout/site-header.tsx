@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -35,15 +36,21 @@ import {
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { categoryService } from "@/services/category.service";
+import type { CategoryTreeNode } from "@/types/category";
 
-const primaryNav = [
-  { label: "Perfumes", href: "/categoria/perfumes" },
-  { label: "Corpo", href: "/categoria/corpo" },
-  { label: "Rosto", href: "/categoria/rosto" },
-  { label: "Cabelo", href: "/categoria/cabelo" },
-  { label: "Masculino", href: "/categoria/masculino" },
-  { label: "Feminino", href: "/categoria/feminino" },
-];
+function usePrimaryNav() {
+  const [categories, setCategories] = React.useState<CategoryTreeNode[] | null>(null);
+
+  React.useEffect(() => {
+    categoryService.getTree().then(setCategories, () => setCategories([]));
+  }, []);
+
+  return (categories ?? []).map((category) => ({
+    label: category.name,
+    href: `/categoria/${category.slug}`,
+  }));
+}
 
 function Logo() {
   return (
@@ -77,19 +84,31 @@ function NavLink({ href, label }: { href: string; label: string }) {
 }
 
 function SearchField({ className }: { className?: string }) {
+  const router = useRouter();
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = new FormData(event.currentTarget).get("q");
+    const trimmed = typeof query === "string" ? query.trim() : "";
+    if (trimmed) {
+      router.push(`/busca?q=${encodeURIComponent(trimmed)}`);
+    }
+  }
+
   return (
-    <div className={cn("relative", className)}>
+    <form role="search" onSubmit={handleSubmit} className={cn("relative", className)}>
       <SearchIcon
         className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />
       <Input
         type="search"
+        name="q"
         placeholder="Buscar perfumes, marcas..."
         aria-label="Buscar produtos"
         className="pl-10"
       />
-    </div>
+    </form>
   );
 }
 
@@ -136,10 +155,10 @@ function AccountMenu() {
           <span className="text-caption text-muted-foreground">{user.email}</span>
         </div>
         <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/conta" />}>
+        <DropdownMenuItem render={<Link href="/conta?tab=dados" />}>
           <UserIcon /> Meus dados
         </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/conta/enderecos" />}>
+        <DropdownMenuItem render={<Link href="/conta?tab=enderecos" />}>
           <MapPinIcon /> Meus endereços
         </DropdownMenuItem>
         {user.role === "ADMIN" && (
@@ -197,6 +216,8 @@ function HeaderActions() {
 }
 
 function SiteHeader() {
+  const primaryNav = usePrimaryNav();
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card">
       <div className="mx-auto flex h-16 max-w-(--breakpoint-xl) items-center gap-4 px-4 md:px-6 lg:px-8">

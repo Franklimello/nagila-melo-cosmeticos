@@ -3,6 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
+import { AdminNav } from "@/components/admin/admin-nav";
 import { ErrorState } from "@/components/ui/error-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
@@ -38,5 +39,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  return <div className="mx-auto w-full max-w-(--breakpoint-xl) px-4 py-10 md:px-6">{children}</div>;
+  return (
+    <div className="mx-auto flex w-full max-w-(--breakpoint-xl) flex-col gap-6 px-4 py-6 md:px-6">
+      <AdminNav />
+      {children}
+    </div>
+  );
 }
