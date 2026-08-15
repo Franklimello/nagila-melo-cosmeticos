@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { ProductGrid } from "@/components/catalog/product-grid";
+import { NewsletterSignup } from "@/components/marketing/newsletter-signup";
 import { Button } from "@/components/ui/button";
 import { Heading, Text } from "@/components/ui/typography";
 import { serverGet } from "@/lib/server-api";
@@ -50,10 +51,14 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-16 pb-16">
       <section className="bg-rose-gray-50">
-        <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-center gap-4 px-4 py-20 text-center md:px-6">
-          <Heading as="h1" size="display">
+        <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-center gap-5 px-4 py-24 text-center md:px-6 md:py-32">
+          <span className="text-caption font-medium tracking-[2px] text-primary-700 uppercase">
+            Nagila Melo
+          </span>
+          <Heading as="h1" size="display" className="max-w-3xl">
             Perfumaria e beleza para todos os momentos
           </Heading>
+          <div className="h-px w-16 bg-primary-600" aria-hidden="true" />
           <Text size="body-lg" muted className="max-w-xl">
             Perfumes, cosméticos e cuidados pessoais nacionais e importados, com entrega para
             todo o Brasil.
@@ -101,6 +106,27 @@ export default async function Home() {
         </section>
       )}
 
+      <section className="bg-primary-900">
+        <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-center gap-4 px-4 py-16 text-center text-primary-50 md:px-6">
+          <Heading as="h2" size="h2" className="max-w-2xl text-primary-50">
+            Uma curadoria de perfumaria para cada momento
+          </Heading>
+          <Text size="body-lg" className="max-w-xl text-primary-100">
+            Marcas nacionais e importadas selecionadas com cuidado, para você encontrar o perfume
+            que conta a sua história.
+          </Text>
+          <Button
+            size="lg"
+            variant="secondary"
+            nativeButton={false}
+            render={<Link href="/busca" />}
+            className="mt-2 border-primary-50/30 bg-transparent text-primary-50 hover:bg-primary-50/10"
+          >
+            Ver toda a coleção
+          </Button>
+        </div>
+      </section>
+
       {promotional.length > 0 && (
         <section className="mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-6">
           <SectionHeader title="Em promoção" seeAllHref="/busca?promotional=true" />
@@ -118,6 +144,18 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <section className="bg-primary-900">
+        <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-center gap-4 px-4 py-16 text-center md:px-6">
+          <Heading as="h2" size="h3" className="text-primary-50">
+            Fique por dentro das novidades
+          </Heading>
+          <Text muted className="max-w-md text-primary-100">
+            Lançamentos, promoções e curadorias exclusivas direto no seu e-mail.
+          </Text>
+          <NewsletterSignup />
+        </div>
+      </section>
     </div>
   );
 }

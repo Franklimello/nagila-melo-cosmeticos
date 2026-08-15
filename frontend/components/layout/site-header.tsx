@@ -215,49 +215,66 @@ function HeaderActions() {
   );
 }
 
+function UtilityBar() {
+  return (
+    <div className="bg-primary-900 text-primary-50">
+      <div className="mx-auto flex h-9 max-w-(--breakpoint-xl) items-center justify-center gap-6 px-4 text-caption font-medium tracking-wide">
+        <span>Frete grátis para todo o Brasil</span>
+        <span className="hidden sm:inline" aria-hidden="true">
+          ·
+        </span>
+        <span className="hidden sm:inline">Parcelamento em até 3x sem juros</span>
+      </div>
+    </div>
+  );
+}
+
 function SiteHeader() {
   const primaryNav = usePrimaryNav();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card">
-      <div className="mx-auto flex h-16 max-w-(--breakpoint-xl) items-center gap-4 px-4 md:px-6 lg:px-8">
-        <Sheet>
-          <SheetTrigger
-            render={
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu" />
-            }
-          >
-            <MenuIcon />
-          </SheetTrigger>
-          <SheetContent side="left" className="w-4/5 max-w-xs gap-0 p-0">
-            <SheetHeader className="border-b border-border p-4">
-              <SheetTitle>Menu</SheetTitle>
-            </SheetHeader>
-            <nav className="flex flex-col gap-1 p-4" aria-label="Categorias">
-              {primaryNav.map((item) => (
-                <NavLink key={item.href} {...item} />
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+    <>
+      <UtilityBar />
+      <header className="sticky top-0 z-40 border-b border-border bg-card">
+        <div className="mx-auto flex h-16 max-w-(--breakpoint-xl) items-center gap-4 px-4 md:px-6 lg:px-8">
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu" />
+              }
+            >
+              <MenuIcon />
+            </SheetTrigger>
+            <SheetContent side="left" className="w-4/5 max-w-xs gap-0 p-0">
+              <SheetHeader className="border-b border-border p-4">
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 p-4" aria-label="Categorias">
+                {primaryNav.map((item) => (
+                  <NavLink key={item.href} {...item} />
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
 
-        <Logo />
+          <Logo />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Categorias">
-          {primaryNav.map((item) => (
-            <NavLink key={item.href} {...item} />
-          ))}
-        </nav>
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Categorias">
+            {primaryNav.map((item) => (
+              <NavLink key={item.href} {...item} />
+            ))}
+          </nav>
 
-        <SearchField className="ml-auto hidden max-w-sm flex-1 sm:block" />
+          <SearchField className="ml-auto hidden max-w-sm flex-1 sm:block" />
 
-        <HeaderActions />
-      </div>
+          <HeaderActions />
+        </div>
 
-      <div className="border-t border-border px-4 py-2.5 sm:hidden">
-        <SearchField />
-      </div>
-    </header>
+        <div className="border-t border-border px-4 py-2.5 sm:hidden">
+          <SearchField />
+        </div>
+      </header>
+    </>
   );
 }
 
