@@ -8,7 +8,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  /* UI chrome (cards, dialogs, sheets) stays in Inter — Playfair is reserved for
+     large marketing headings only. See docs/UI-DESIGN-SYSTEM.md §4.1. */
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -27,6 +29,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -48,73 +51,110 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  Static design tokens sourced from docs/UI-DESIGN-SYSTEM.md. Components must
+  consume these semantic tokens (bg-primary, text-foreground, border-border, ...)
+  or the primary and rose-gray scales below — never spread raw hex values
+  through the code.
+*/
+@theme {
+  /* Full brand scale, for cases that need a specific shade (e.g. nav active state). */
+  --color-primary-50: #fff1f6;
+  --color-primary-100: #ffe4ee;
+  --color-primary-200: #ffc9dc;
+  --color-primary-300: #ffa3c2;
+  --color-primary-400: #fb6f9f;
+  --color-primary-500: #ec407a;
+  --color-primary-600: #d92f6d;
+  --color-primary-700: #b91f58;
+  --color-primary-800: #971b4b;
+  --color-primary-900: #7c1b42;
+
+  --color-rose-gray-50: #fcf9fa;
+  --color-rose-gray-100: #f7f1f3;
+  --color-rose-gray-200: #eadfe3;
+  --color-rose-gray-300: #d6c7cc;
+  --color-rose-gray-500: #786970;
+  --color-rose-gray-700: #493e43;
+  --color-rose-gray-900: #241e21;
+
+  /* Semantic status colors. Never substitute these with the pink brand color. */
+  --color-success-bg: #ecfdf3;
+  --color-success: #16a34a;
+  --color-success-foreground: #166534;
+  --color-warning-bg: #fffbeb;
+  --color-warning: #d97706;
+  --color-warning-foreground: #92400e;
+  --color-info-bg: #eff6ff;
+  --color-info: #2563eb;
+  --color-info-foreground: #1e40af;
+
+  /* Named radii (docs/UI-DESIGN-SYSTEM.md §6). */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-modal: 20px;
+
+  /* Typography scale (docs/UI-DESIGN-SYSTEM.md §4.3). Mobile-first; see Heading/Text
+     components in components/ui/typography.tsx for the responsive desktop step-up. */
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.1;
+  --text-h1: 1.875rem;
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.45;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  /* Shadows (docs/UI-DESIGN-SYSTEM.md §6). Use sparingly — see the doc's guidance. */
+  --shadow-sm: 0 1px 2px rgb(36 30 33 / 0.06);
+  --shadow-md: 0 8px 24px rgb(124 27 66 / 0.08);
+  --shadow-lg: 0 20px 50px rgb(124 27 66 / 0.12);
+}
+
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #fcf9fa;
+  --foreground: #241e21;
+  --card: #ffffff;
+  --card-foreground: #241e21;
+  --popover: #ffffff;
+  --popover-foreground: #241e21;
+  --primary: #d92f6d;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f1f3;
+  --secondary-foreground: #241e21;
+  --muted: #f7f1f3;
+  --muted-foreground: #786970;
+  --accent: #fff1f6;
+  --accent-foreground: #971b4b;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #eadfe3;
+  --input: #eadfe3;
+  --ring: #d92f6d;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #241e21;
+  --sidebar-primary: #d92f6d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff1f6;
+  --sidebar-accent-foreground: #971b4b;
+  --sidebar-border: #eadfe3;
+  --sidebar-ring: #d92f6d;
 }
 
 @layer base {
