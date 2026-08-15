@@ -1,15 +1,17 @@
 import type { AddressInfo } from "node:net";
 
-import { MongoMemoryReplSet } from "mongodb-memory-server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-let replSet: MongoMemoryReplSet;
 let baseUrl: string;
 let server: import("node:http").Server;
 
 beforeAll(async () => {
-  replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
-  process.env.MONGODB_URI = replSet.getUri("ecommerce_e2e");
+  // Reuses the shared replica set from tests/global-setup.ts (own database name
+  // to stay isolated from other test files running in parallel). The base URI is
+  // "mongodb://host:port/?query" (empty db segment) — insert the name before "?".
+  const baseUri = process.env.MONGODB_MEMORY_URI!;
+  const [beforeQuery, query] = baseUri.split("?");
+  process.env.MONGODB_URI = `${beforeQuery}ecommerce_e2e${query ? `?${query}` : ""}`;
   process.env.NODE_ENV = "test";
 
   // Imported dynamically (relative path, not the "@/" alias) so env vars above are in
@@ -30,7 +32,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await new Promise<void>((resolve) => server.close(() => resolve()));
-  await replSet.stop();
 });
 
 describe("Health check (real server + real MongoDB replica set)", () => {

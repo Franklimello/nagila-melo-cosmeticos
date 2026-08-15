@@ -1,12 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { HeartIcon, MenuIcon, SearchIcon, ShoppingBagIcon, UserIcon } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  HeartIcon,
+  LogOutIcon,
+  MapPinIcon,
+  MenuIcon,
+  SearchIcon,
+  ShieldIcon,
+  ShoppingBagIcon,
+  UserIcon,
+} from "lucide-react";
+import { toast } from "sonner";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Sheet,
   SheetContent,
@@ -14,6 +33,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
 const primaryNav = [
@@ -73,6 +93,75 @@ function SearchField({ className }: { className?: string }) {
   );
 }
 
+function AccountMenu() {
+  const { user, loading, signIn, signOut } = useAuth();
+  const router = useRouter();
+
+  if (loading) {
+    return <Skeleton className="size-9 rounded-full" />;
+  }
+
+  if (!user) {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Entrar"
+        onClick={async () => {
+          try {
+            await signIn();
+          } catch {
+            toast.error("Não foi possível entrar com o Google. Tente novamente.");
+          }
+        }}
+      >
+        <UserIcon />
+      </Button>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<Button variant="ghost" size="icon" aria-label={`Conta de ${user.name}`} />}
+      >
+        <Avatar size="sm">
+          <AvatarImage src={user.avatarUrl ?? undefined} alt="" />
+          <AvatarFallback>{user.name.slice(0, 1).toUpperCase()}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        <div className="flex flex-col gap-0.5 px-2 py-1.5">
+          <span className="text-body-sm font-medium text-foreground">{user.name}</span>
+          <span className="text-caption text-muted-foreground">{user.email}</span>
+        </div>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem render={<Link href="/conta" />}>
+          <UserIcon /> Meus dados
+        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/conta/enderecos" />}>
+          <MapPinIcon /> Meus endereços
+        </DropdownMenuItem>
+        {user.role === "ADMIN" && (
+          <DropdownMenuItem render={<Link href="/admin" />}>
+            <ShieldIcon /> Painel administrativo
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={async () => {
+            await signOut();
+            router.push("/");
+          }}
+        >
+          <LogOutIcon /> Sair
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function HeaderActions() {
   return (
     <div className="flex items-center gap-1">
@@ -85,15 +174,7 @@ function HeaderActions() {
       >
         <HeartIcon />
       </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label="Minha conta"
-        nativeButton={false}
-        render={<Link href="/conta" />}
-      >
-        <UserIcon />
-      </Button>
+      <AccountMenu />
       <Button
         variant="ghost"
         size="icon"

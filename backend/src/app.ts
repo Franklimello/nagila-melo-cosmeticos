@@ -7,6 +7,10 @@ import pinoHttp from "pino-http";
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
 import { errorHandler, notFoundHandler } from "@/middleware/error-handler.middleware";
+import { addressRouter } from "@/modules/addresses/address.routes";
+import { adminRouter } from "@/modules/admin/admin.routes";
+import { authRouter } from "@/modules/auth/auth.routes";
+import { userRouter } from "@/modules/users/user.routes";
 import { healthRouter } from "@/shared/health.route";
 
 export function createApp(): Express {
@@ -36,6 +40,10 @@ export function createApp(): Express {
   );
 
   app.use("/api", healthRouter);
+  app.use("/api/auth", authRouter);
+  app.use("/api/users", userRouter);
+  app.use("/api/addresses", addressRouter);
+  app.use("/api/admin", adminRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
