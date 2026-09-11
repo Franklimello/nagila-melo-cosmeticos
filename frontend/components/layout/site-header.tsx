@@ -35,6 +35,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
+import { useCart } from "@/hooks/use-cart";
 import { cn } from "@/lib/utils";
 import { categoryService } from "@/services/category.service";
 import type { CategoryTreeNode } from "@/types/category";
@@ -182,6 +183,9 @@ function AccountMenu() {
 }
 
 function HeaderActions() {
+  const { cart } = useCart();
+  const count = cart.itemCount;
+
   return (
     <div className="flex items-center gap-1">
       <Button
@@ -197,19 +201,21 @@ function HeaderActions() {
       <Button
         variant="ghost"
         size="icon"
-        aria-label="Carrinho, 0 itens"
+        aria-label={`Carrinho, ${count} itens`}
         className="relative"
         nativeButton={false}
         render={<Link href="/carrinho" />}
       >
         <ShoppingBagIcon />
-        <Badge
-          variant="default"
-          className="absolute -top-1 -right-1 h-4.5 min-w-4.5 justify-center px-1 text-[10px]"
-          aria-hidden="true"
-        >
-          0
-        </Badge>
+        {count > 0 && (
+          <Badge
+            variant="default"
+            className="absolute -top-1 -right-1 h-4.5 min-w-4.5 justify-center px-1 text-[10px]"
+            aria-hidden="true"
+          >
+            {count > 99 ? "99+" : count}
+          </Badge>
+        )}
       </Button>
     </div>
   );

@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </dl>
           )}
 
-          <ProductDetailActions stock={product.stock} />
+          <ProductDetailActions product={product} />
 
           {product.description && (
             <div className="flex flex-col gap-2 border-t border-border pt-6">

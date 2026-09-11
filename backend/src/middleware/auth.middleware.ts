@@ -33,3 +33,22 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     next(new AppError("UNAUTHORIZED", "Invalid or expired token", 401));
   }
 }
+
+export async function optionalAuth(req: Request, _res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+
+  if (!header?.startsWith("Bearer ")) {
+    next();
+    return;
+  }
+
+  const idToken = header.slice("Bearer ".length).trim();
+
+  try {
+    req.firebaseUser = await verifyFirebaseIdToken(idToken);
+  } catch {
+    // Ignore token errors when auth is optional
+  }
+
+  next();
+}

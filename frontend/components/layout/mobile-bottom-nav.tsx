@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HeartIcon, HomeIcon, SearchIcon, ShoppingBagIcon, UserIcon } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
+import { useCart } from "@/hooks/use-cart";
 import { cn } from "@/lib/utils";
 
 const destinations = [
@@ -19,6 +21,8 @@ const destinations = [
 // header nav instead (see SiteHeader).
 function MobileBottomNav() {
   const pathname = usePathname();
+  const { cart } = useCart();
+  const count = cart.itemCount;
 
   return (
     <nav
@@ -29,6 +33,7 @@ function MobileBottomNav() {
       <ul className="grid grid-cols-5">
         {destinations.map(({ label, href, icon: Icon }) => {
           const isActive = pathname === href;
+          const isCart = href === "/carrinho";
 
           return (
             <li key={href}>
@@ -40,7 +45,18 @@ function MobileBottomNav() {
                   isActive ? "text-primary-600" : "text-rose-gray-700",
                 )}
               >
-                <Icon className="size-5" aria-hidden="true" />
+                <div className="relative">
+                  <Icon className="size-5" aria-hidden="true" />
+                  {isCart && count > 0 && (
+                    <Badge
+                      variant="default"
+                      className="absolute -top-1.5 -right-2.5 h-4 min-w-4 justify-center px-0.5 text-[9px]"
+                      aria-hidden="true"
+                    >
+                      {count > 99 ? "99+" : count}
+                    </Badge>
+                  )}
+                </div>
                 {label}
               </Link>
             </li>

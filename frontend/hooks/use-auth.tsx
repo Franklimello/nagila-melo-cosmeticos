@@ -3,7 +3,12 @@
 import { onAuthStateChanged, type User as FirebaseUser } from "firebase/auth";
 import * as React from "react";
 
-import { getFirebaseAuth, signInWithGoogle, signOutUser } from "@/lib/firebase";
+import {
+  getFirebaseAuth,
+  isFirebaseConfigured,
+  signInWithGoogle,
+  signOutUser,
+} from "@/lib/firebase";
 import { userService } from "@/services/user.service";
 import type { UserDTO } from "@/types/user";
 
@@ -25,7 +30,7 @@ const AuthContext = React.createContext<AuthContextValue | undefined>(undefined)
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [firebaseUser, setFirebaseUser] = React.useState<FirebaseUser | null>(null);
   const [user, setUser] = React.useState<UserDTO | null>(null);
-  const [loading, setLoading] = React.useState(true);
+  const [loading, setLoading] = React.useState(() => isFirebaseConfigured());
 
   const refreshUser = React.useCallback(async () => {
     try {
@@ -36,9 +41,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   React.useEffect(() => {
-    // getFirebaseAuth() only returns null during SSR (no `window`), and effect
-    // bodies never run during SSR — so this is always defined here.
-    const auth = getFirebaseAuth()!;
+    const auth = getFirebaseAuth();
+
+    if (!auth) {
+      if (isFirebaseConfigured()) {
+        Promise.resolve().then(() => setLoading(false));
+      }
+      return;
+    }
 
     const unsubscribe = onAuthStateChanged(auth, async (nextFirebaseUser) => {
       setFirebaseUser(nextFirebaseUser);

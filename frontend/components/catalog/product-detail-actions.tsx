@@ -2,24 +2,30 @@
 
 import * as React from "react";
 import { MinusIcon, PlusIcon, ShoppingBagIcon } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/hooks/use-cart";
+import type { ProductDTO } from "@/types/product";
 
 interface ProductDetailActionsProps {
-  stock: number;
+  product: ProductDTO;
 }
 
-// The Cart module (docs/ROADMAP.md Fase 5) doesn't exist yet, so there's
-// nothing real to add this product to. Quantity is harmless local UI state,
-// but the CTA is honest about not being wired up yet rather than faking a
-// success state — same principle as OrdersTab/WishlistTab in app/conta.
-function ProductDetailActions({ stock }: ProductDetailActionsProps) {
+function ProductDetailActions({ product }: ProductDetailActionsProps) {
   const [quantity, setQuantity] = React.useState(1);
+  const [isAdding, setIsAdding] = React.useState(false);
+  const { addItem } = useCart();
+  const stock = product.stock;
   const outOfStock = stock <= 0;
 
-  function handleAddToCart() {
-    toast.info("O carrinho ainda não está disponível. Em breve você poderá comprar por aqui.");
+  async function handleAddToCart() {
+    if (outOfStock) return;
+    setIsAdding(true);
+    try {
+      await addItem(product, quantity);
+    } finally {
+      setIsAdding(false);
+    }
   }
 
   return (
@@ -48,8 +54,13 @@ function ProductDetailActions({ stock }: ProductDetailActionsProps) {
         </button>
       </div>
 
-      <Button size="lg" className="flex-1" disabled={outOfStock} onClick={handleAddToCart}>
-        <ShoppingBagIcon /> {outOfStock ? "Indisponível" : "Adicionar à sacola"}
+      <Button
+        size="lg"
+        className="flex-1"
+        disabled={outOfStock || isAdding}
+        onClick={handleAddToCart}
+      >
+        <ShoppingBagIcon /> {outOfStock ? "Indisponível" : isAdding ? "Adicionando..." : "Adicionar à sacola"}
       </Button>
     </div>
   );

@@ -16,6 +16,7 @@ const mockGetFirebaseAuth = vi.fn();
 const mockSignInWithGoogle = vi.fn();
 const mockSignOutUser = vi.fn();
 vi.mock("@/lib/firebase", () => ({
+  isFirebaseConfigured: () => true,
   getFirebaseAuth: () => mockGetFirebaseAuth(),
   signInWithGoogle: () => mockSignInWithGoogle(),
   signOutUser: () => mockSignOutUser(),

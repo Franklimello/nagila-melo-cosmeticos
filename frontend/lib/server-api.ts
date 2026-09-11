@@ -3,7 +3,7 @@
 // §28), so they use `fetch` directly rather than the client-oriented `api`
 // Axios instance in lib/api.ts (which depends on the Firebase client SDK).
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
 
 type QueryParams = Record<string, string | number | boolean | undefined>;
 

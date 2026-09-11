@@ -12,19 +12,28 @@ import type { PaginatedResult, ProductDTO } from "@/types/product";
 export const revalidate = 60;
 
 async function getHomeData() {
-  const [categories, bestSellers, promotional, newest] = await Promise.all([
-    serverGet<{ data: CategoryTreeNode[] }>("/categories"),
-    serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "bestSellers", limit: 8 }),
-    serverGet<PaginatedResult<ProductDTO>>("/products", { promotional: true, limit: 8 }),
-    serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "newest", limit: 8 }),
-  ]);
+  try {
+    const [categories, bestSellers, promotional, newest] = await Promise.all([
+      serverGet<{ data: CategoryTreeNode[] }>("/categories"),
+      serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "bestSellers", limit: 8 }),
+      serverGet<PaginatedResult<ProductDTO>>("/products", { promotional: true, limit: 8 }),
+      serverGet<PaginatedResult<ProductDTO>>("/products", { sort: "newest", limit: 8 }),
+    ]);
 
-  return {
-    categories: categories.data,
-    bestSellers: bestSellers.data,
-    promotional: promotional.data,
-    newest: newest.data,
-  };
+    return {
+      categories: categories.data,
+      bestSellers: bestSellers.data,
+      promotional: promotional.data,
+      newest: newest.data,
+    };
+  } catch {
+    return {
+      categories: [],
+      bestSellers: [],
+      promotional: [],
+      newest: [],
+    };
+  }
 }
 
 function SectionHeader({ title, seeAllHref }: { title: string; seeAllHref?: string }) {

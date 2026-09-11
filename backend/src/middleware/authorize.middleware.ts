@@ -34,6 +34,24 @@ export async function loadUser(req: Request, _res: Response, next: NextFunction)
   }
 }
 
+export async function optionalUser(req: Request, _res: Response, next: NextFunction) {
+  if (!req.firebaseUser) {
+    next();
+    return;
+  }
+
+  try {
+    const user = await userService.findOrCreateFromFirebaseUser(req.firebaseUser);
+    if (user.status !== "BLOCKED") {
+      req.user = user;
+    }
+  } catch {
+    // Ignore error when user resolution is optional
+  }
+
+  next();
+}
+
 // Authentication (who you are) is separate from authorization (what you can do).
 // Role is always read from the internal user record, never from the client.
 export function requireRole(...roles: UserRole[]) {

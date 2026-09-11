@@ -16,16 +16,34 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-function getFirebaseApp(): FirebaseApp {
+export function isFirebaseConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_FIREBASE_API_KEY &&
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  );
+}
+
+function getFirebaseApp(): FirebaseApp | null {
+  if (!isFirebaseConfigured()) {
+    return null;
+  }
   return getApps().length > 0 ? getApps()[0]! : initializeApp(firebaseConfig);
 }
 
 function getFirebaseAuth(): Auth | null {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !isFirebaseConfigured()) {
     return null;
   }
 
-  return getAuth(getFirebaseApp());
+  const app = getFirebaseApp();
+  if (!app) return null;
+
+  try {
+    return getAuth(app);
+  } catch (error) {
+    console.warn("Firebase Auth não pôde ser inicializado:", error);
+    return null;
+  }
 }
 
 const googleProvider = new GoogleAuthProvider();
@@ -35,7 +53,9 @@ export async function signInWithGoogle() {
   const auth = getFirebaseAuth();
 
   if (!auth) {
-    throw new Error("Firebase Auth is only available in the browser.");
+    throw new Error(
+      "Firebase Auth não está configurado. Preencha as chaves NEXT_PUBLIC_FIREBASE_* no frontend/.env.local.",
+    );
   }
 
   return signInWithPopup(auth, googleProvider);

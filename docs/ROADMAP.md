@@ -296,14 +296,14 @@ Criar carrinho confiável e consistente.
 
 ## Implementar
 
-* [ ] Adicionar produto.
-* [ ] Remover produto.
-* [ ] Alterar quantidade.
-* [ ] Subtotal.
-* [ ] Total.
-* [ ] Persistência.
-* [ ] Validação de estoque.
-* [ ] Validação de preço no backend.
+* [x] Adicionar produto.
+* [x] Remover produto.
+* [x] Alterar quantidade.
+* [x] Subtotal.
+* [x] Total.
+* [x] Persistência.
+* [x] Validação de estoque.
+* [x] Validação de preço no backend.
 
 ## Critério de saída
 
@@ -333,14 +333,14 @@ Construir o fluxo real de fechamento do pedido.
 
 ## Implementar
 
-* [ ] Identificação.
-* [ ] Endereço.
-* [ ] Seleção de entrega.
-* [ ] Cálculo de frete.
-* [ ] Resumo.
-* [ ] Revalidação de produtos.
-* [ ] Revalidação de estoque.
-* [ ] Recalcular valores no backend.
+* [x] Identificação.
+* [x] Endereço.
+* [x] Seleção de entrega.
+* [x] Cálculo de frete.
+* [x] Resumo.
+* [x] Revalidação de produtos.
+* [x] Revalidação de estoque.
+* [x] Recalcular valores no backend.
 
 ## Frete
 
@@ -372,14 +372,14 @@ Integrar pagamento real com segurança.
 
 ## Implementar
 
-* [ ] Gateway.
-* [ ] Pix.
-* [ ] Cartão.
-* [ ] Criação de pagamento.
-* [ ] Consulta de pagamento.
-* [ ] Webhooks.
-* [ ] Idempotência.
-* [ ] Tratamento de falhas.
+* [x] Gateway.
+* [x] Pix.
+* [x] Cartão.
+* [x] Criação de pagamento.
+* [x] Consulta de pagamento.
+* [x] Webhooks.
+* [x] Idempotência.
+* [x] Tratamento de falhas.
 
 ## Regras
 
@@ -1033,8 +1033,8 @@ Exemplo:
 ```text
 [x] Autenticação
 [x] Catálogo
-[-] Carrinho
-[ ] Checkout
+[x] Carrinho
+[-] Checkout
 [ ] Pagamento
 [ ] Pedidos
 ```
